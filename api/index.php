@@ -60,7 +60,10 @@ if (!file_exists($dbPath)) {
         $console->call('migrate', ['--seed' => true, '--force' => true]);
         try {
             // Produce a real readiness report for the status page on cold start.
-            $console->call('prod:check');
+            // Package commands are only registered when runningInConsole(), which
+            // is false under the Vercel PHP runtime, so run the checks directly.
+            $report = $app->make(Elhasany\ReadinessKit\Services\ReadinessRunner::class)->run();
+            $app->make(Elhasany\ReadinessKit\Services\ResultStore::class)->save($report);
         } catch (Throwable $e) {
             // A failed check run must never take the demo down.
         }
