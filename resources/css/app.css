@@ -3,6 +3,24 @@
 @import '@fontsource/inter/600.css';
 
 :root {
+    --tint: rgba(200, 223, 219, .35);
+    --tint-strong: rgba(200, 223, 219, .5);
+    --tint-soft: rgba(200, 223, 219, .2);
+    --ring: rgba(51, 104, 160, .35);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --brand-soft: rgba(51, 104, 160, .11);
+    --badge-bg: rgba(92, 107, 120, .12);
+    --ok-soft: rgba(78, 127, 99, .12);
+    --warn-soft: rgba(176, 122, 42, .13);
+    --danger-soft: rgba(168, 69, 60, .12);
+    --danger-line: rgba(168, 69, 60, .3);
+    --ok-line: rgba(78, 127, 99, .3);
+    --sky-soft: rgba(102, 163, 191, .18);
+    --mark: rgba(102, 163, 191, .3);
+    --card-shadow: 0 1px 2px rgba(28, 43, 56, .04);
+    --font-display: inherit;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     --brand: #3368a0;
     --brand-ink: #22456b;
     --sky: #66a3bf;
@@ -16,6 +34,7 @@
     --warn: #b07a2a;
     --ok: #4e7f63;
 }
+
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -33,13 +52,13 @@ body {
 
 a { color: var(--brand); }
 a:hover { color: var(--brand-ink); }
-:focus-visible { outline: 2px solid rgba(51, 104, 160, .35); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 13px;
-    background: rgba(200, 223, 219, .35);
-    border-radius: 6px;
+    background: var(--tint);
+    border-radius: var(--radius-sm);
     padding: 1px 6px;
 }
 
@@ -77,9 +96,9 @@ h2 { font-size: 16px; font-weight: 600; color: var(--brand-ink); margin: 0 0 12p
 .card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 28px;
-    box-shadow: 0 1px 2px rgba(28, 43, 56, .04);
+    box-shadow: var(--card-shadow);
 }
 
 .grid { display: grid; gap: 16px; margin-bottom: 16px; }
@@ -94,14 +113,14 @@ h2 { font-size: 16px; font-weight: 600; color: var(--brand-ink); margin: 0 0 12p
 .stat-value.warn { color: var(--warn); }
 .stat-value.danger { color: var(--danger); }
 
-.meter { height: 8px; background: var(--mist); border-radius: 8px; margin-top: 14px; overflow: hidden; }
-.meter span { display: block; height: 100%; background: var(--brand); border-radius: 8px; }
+.meter { height: 8px; background: var(--mist); border-radius: var(--radius-sm); margin-top: 14px; overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--brand); border-radius: var(--radius-sm); }
 
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { background: rgba(200, 223, 219, .35); color: var(--brand-ink); font-size: 13px; font-weight: 600; }
+th { background: var(--tint); color: var(--brand-ink); font-size: 13px; font-weight: 600; }
 tbody tr:last-child td { border-bottom: 0; }
-tbody tr:hover td { background: rgba(200, 223, 219, .18); }
+tbody tr:hover td { background: var(--tint-soft); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .table-card { padding: 0; overflow: hidden; }
 .table-wrap { overflow-x: auto; }
@@ -114,11 +133,11 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
     font-size: 12px;
     font-weight: 600;
 }
-.badge.pass { background: rgba(78, 127, 99, .12); color: var(--ok); }
-.badge.warn { background: rgba(176, 122, 42, .12); color: var(--warn); }
-.badge.fail { background: rgba(168, 69, 60, .12); color: var(--danger); }
+.badge.pass { background: var(--ok-soft); color: var(--ok); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.fail { background: var(--danger-soft); color: var(--danger); }
 
-.empty { text-align: center; padding: 48px 24px; background: rgba(200, 223, 219, .35); border-radius: 12px; border: 1px solid var(--line); }
+.empty { text-align: center; padding: 48px 24px; background: var(--tint); border-radius: var(--radius); border: 1px solid var(--line); }
 .empty p { margin: 8px 0 0; color: var(--muted); }
 
 .error-page { text-align: center; padding: 64px 24px; }
@@ -130,7 +149,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
     color: #fff;
     text-decoration: none;
     padding: 9px 18px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     font-weight: 500;
 }
 .btn:hover { background: var(--brand-ink); color: #fff; }
@@ -143,3 +162,32 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
     .grid.summary { grid-template-columns: 1fr; }
     .btn, button { min-height: 40px; }
 }
+
+/* ============================================================
+   PRESET: Checklist (light)
+   Type: Karla
+   ============================================================ */
+:root{
+  --cream:#F3F5F7; --surface:#FFFFFF; --text:#202830; --muted:#66717C;
+  --line:#DDE2E8; --brand:#46607C; --brand-ink:#2E4259; --mist:#E4E9EE; --sky:#6A87A5;
+  --ok:#3E6B4F; --warn:#96691F; --danger:#9E3B30;
+  --tint:rgba(70, 96, 124, .08); --tint-strong:rgba(70, 96, 124, .14); --tint-soft:rgba(70, 96, 124, .045);
+  --ring:rgba(70, 96, 124, .4); --radius:6px; --radius-sm:4px;
+  --brand-soft:rgba(70, 96, 124, .1); --badge-bg:rgba(92, 107, 120, .12);
+  --ok-soft:rgba(62, 107, 79, .12); --warn-soft:rgba(150, 105, 31, .13);
+  --danger-soft:rgba(158, 59, 48, .12); --danger-line:rgba(158, 59, 48, .3);
+  --ok-line:rgba(62, 107, 79, .3); --sky-soft:rgba(106, 135, 165, .18);
+  --mark:rgba(70, 96, 124, .24); --card-shadow:0 1px 2px rgba(28, 43, 56, .04);
+  --font-display:'Karla', Inter, ui-sans-serif, system-ui, sans-serif;
+}
+body{font-size:14px}
+h1,h2,h3,.wordmark,.brand,.brand-mark{font-family:var(--font-display)}
+.stat .num,.stat .value,.stat-num{font-family:var(--font-display)}
+.nav a.active, .topnav a.active{background:var(--brand);color:#fff;border-radius:var(--radius-sm)}
+th,.table th{text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}
+.card{padding:24px 26px}
+.badge{border-radius:4px}
+.btn{border-radius:var(--radius-sm)}
+
+/* preset-fix-1 */ .card.table-card,.table-card{padding:0}
+/* preset-fix-3 */ .nav a.active,.topnav a.active{padding-left:10px;padding-right:10px}
