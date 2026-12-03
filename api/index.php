@@ -7,6 +7,29 @@
 //  - the storage path lives in /tmp (the demo seeder and prod:check write files)
 //  - the bootstrap cache and compiled views are written to /tmp
 
+// Defaults for a serverless, database-less environment. Git deployments
+// ignore the env block in vercel.json, so set them here too; real Vercel
+// project env vars still win when present.
+$defaults = [
+    'APP_ENV' => 'production',
+    'APP_DEBUG' => 'false',
+    'LOG_CHANNEL' => 'stderr',
+    'SESSION_DRIVER' => 'cookie',
+    'CACHE_STORE' => 'array',
+    'QUEUE_CONNECTION' => 'sync',
+    'APP_MAINTENANCE_DRIVER' => 'file',
+    'DB_CONNECTION' => 'sqlite',
+    'DB_DATABASE' => '/tmp/database.sqlite',
+    'VIEW_COMPILED_PATH' => '/tmp/storage/framework/views',
+];
+foreach ($defaults as $key => $value) {
+    if (getenv($key) === false && empty($_SERVER[$key])) {
+        putenv("$key=$value");
+        $_SERVER[$key] = $value;
+        $_ENV[$key] = $value;
+    }
+}
+
 require __DIR__ . '/../vendor/autoload.php';
 
 // Vercel sits behind a proxy; mark the request as HTTPS so Laravel
