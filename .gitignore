@@ -30,3 +30,4 @@ Thumbs.db
 /database/*.sqlite-journal
 /storage/framework/readiness
 /storage/app/readiness
+.vercel
