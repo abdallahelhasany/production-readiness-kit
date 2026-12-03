@@ -1,0 +1,7 @@
+
+   INFO  Backup written: storage/backups/backup-20261203-091826-490.zip.  
+
+  Size ................................................................ 3.2 KB  
+  Entries .................................................................. 7  
+  Verified ..................... readable, every checksum matches the manifest  
+  Pruned ...................................... backup-20261203-091826-088.zip  

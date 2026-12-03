@@ -1,0 +1,26 @@
+
+   INFO  Production readiness for Production Readiness Kit (production).  
+
++--------+--------------------------------------------+-----+---------------------------------------------------------+-----+
+| Status | Check                                      | Pts | Result                                                  | Fix |
++--------+--------------------------------------------+-----+---------------------------------------------------------+-----+
+| PASS   | APP_DEBUG is off                           | 10  | Debug mode is off.                                      |     |
+| PASS   | APP_KEY is set and valid                   | 10  | APP_KEY is set and matches the cipher.                  |     |
+| PASS   | APP_ENV is not local                       | 6   | APP_ENV is "production".                                |     |
+| PASS   | HTTPS is forced                            | 8   | APP_URL is https and generated URLs use https.          |     |
+| PASS   | Session cookies are secure and http_only   | 6   | Cookie is secure, http_only and SameSite=lax.           |     |
+| PASS   | Database is reachable                      | 10  | Connected to "sqlite".                                  |     |
+| PASS   | No pending migrations                      | 8   | All migrations have run.                                |     |
+| PASS   | Cache driver is persistent                 | 5   | Cache store "database" uses the database driver.        |     |
+| PASS   | Queue driver is asynchronous               | 5   | Queue connection "database" uses the database driver.   |     |
+| PASS   | Queue worker heartbeat                     | 5   | A worker processed the heartbeat 0s ago.                |     |
+| PASS   | Storage and cache directories are writable | 6   | 6 directories are writable.                             |     |
+| PASS   | .env is not web-accessible                 | 6   | Document root is public/ and no .env file is inside it. |     |
+| PASS   | Mail transport is configured               | 4   | Mailer "smtp" uses the smtp transport.                  |     |
+| PASS   | Scheduler is running                       | 5   | Scheduler ran 0s ago.                                   |     |
+| PASS   | Enough free disk space                     | 6   | 98.3% free (495.6 GB).                                  |     |
++--------+--------------------------------------------+-----+---------------------------------------------------------+-----+
+ Score 100/100 (grade A)   15 passed, 0 warnings, 0 failed
+
+   INFO  Ready for production.  
+

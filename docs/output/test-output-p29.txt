@@ -1,0 +1,84 @@
+
+   PASS  Tests\Feature\Readiness\BackupTest
+  ✓ it creates a timestamped archive with the database and both disks    0.10s  
+  ✓ the archived database is a real copy with the data in it             0.04s  
+  ✓ the backup directory is not zipped into the next backup              0.08s  
+  ✓ it can skip the database or the storage                              0.07s  
+  ✓ it refuses an empty backup                                           0.04s  
+  ✓ retention prunes the oldest archives and leaves other files alone    0.03s  
+  ✓ two backups in the same millisecond do not overwrite each other      0.04s  
+  ✓ a corrupted archive fails verification                               0.04s  
+  ✓ a checksum that does not match the manifest fails verification       0.03s  
+  ✓ an archive without a manifest fails verification                     0.03s  
+  ✓ a failed backup leaves no partial file and does not prune            0.03s  
+  ✓ the command reports success and the archive is readable              0.06s  
+  ✓ the command rejects a bad keep value                                 0.02s  
+  ✓ the command fails with a message when the backup cannot be made      0.02s  
+
+   PASS  Tests\Feature\Readiness\ChecksTest
+  ✓ app debug fails when on and passes when off                          0.01s  
+  ✓ app key fails when empty or wrong length and passes when valid
+  ✓ app env fails for local and testing and passes for production and staging
+  ✓ https fails on http url warns when generated urls are http and passes when forced
+  ✓ session cookie requires secure and http only and warns without same site
+  ✓ database check passes when reachable and fails when not
+  ✓ migrations check fails when one is pending and passes when all ran
+  ✓ migrations check fails when the database is down
+  ✓ cache driver fails for array and null and passes for a real store
+  ✓ queue driver fails for sync warns for deferred and passes for database
+  ✓ queue heartbeat warns when missing passes when fresh and fails when stale
+  ✓ scheduler warns when never run passes when fresh and fails when sta… 0.01s  
+  ✓ writable paths fail for a missing directory and pass for a writable one
+  ✓ writable paths fail for a read only directory
+  ✓ env exposure fails when an env file sits in public and passes when clean
+  ✓ env exposure fails when the web root is the project root
+  ✓ env exposure http probe detects a served env file                    0.02s  
+  ✓ mail transport fails for array warns for log and local smtp and passes for real smtp
+  ✓ disk space fails warns and passes by free percentage
+  ✓ every failing check carries a one line fix hint
+
+   PASS  Tests\Feature\Readiness\HealthEndpointTest
+  ✓ the shallow endpoint returns 200 without touching dependencies       0.02s  
+  ✓ the deep endpoint returns 200 when database and cache work           0.01s  
+  ✓ the deep endpoint returns 503 when the database is unreachable       0.01s  
+  ✓ the deep endpoint does not leak the connection error
+  ✓ a non boolean deep flag is rejected                                  0.01s  
+
+   PASS  Tests\Feature\Readiness\PackageTest
+  ✓ the service provider is auto discovered and registers both commands  0.01s  
+  ✓ the config is merged so the package works without publishing
+  ✓ the config file and env stub are publishable                         0.01s  
+  ✓ the health route is registered without session middleware            0.01s  
+  ✓ the scheduler and queue heartbeats are registered on the schedule    0.01s  
+  ✓ running the scheduled heartbeat writes the marker the scheduler check reads
+  ✓ the queue heartbeat job writes its marker
+
+   PASS  Tests\Feature\Readiness\ProdCheckCommandTest
+  ✓ exit code is non zero when a check fails                             0.01s  
+  ✓ exit code is zero when only warnings remain                          0.01s  
+  ✓ strict mode turns warnings into a failing exit code                  0.01s  
+  ✓ a crashing check is reported as a failure instead of aborting the run
+  ✓ json output has the documented shape                                 0.01s  
+  ✓ the result is stored for the status page unless no store is given    0.01s  
+  ✓ a corrupt stored result is ignored                                   0.01s  
+
+   PASS  Tests\Feature\Readiness\ScoreTest
+  ✓ default weights sum to exactly 100                                   0.01s  
+  ✓ the weights of the configured checks sum to 100 and match the confi… 0.01s  
+  ✓ a pass earns full weight a warning half and a failure nothing
+  ✓ score stays out of 100 when weights are customised
+  ✓ grades have fixed boundaries
+  ✓ a fully failing environment scores zero
+  ✓ a fully configured environment scores 100
+
+   PASS  Tests\Feature\ReportPageTest
+  ✓ it shows an empty state before any check has run                     0.01s  
+  ✓ it shows the last stored score and every check with its fix hint     0.01s  
+  ✓ the page is read only                                                0.01s  
+  ✓ it is themed with the wordmark and credit line                       0.01s  
+  ✓ the report can be restricted to signed in users                      0.02s  
+  ✓ error pages use the house theme                                      0.01s  
+
+  Tests:    66 passed (190 assertions)
+  Duration: 1.06s
+

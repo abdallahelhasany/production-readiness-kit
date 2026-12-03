@@ -1,0 +1,148 @@
+{
+    "score": 100,
+    "grade": "A",
+    "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+    },
+    "environment": "production",
+    "generated_at": "2026-12-03T09:18:25+00:00",
+    "checks": [
+        {
+            "id": "app_debug",
+            "name": "APP_DEBUG is off",
+            "status": "pass",
+            "message": "Debug mode is off.",
+            "hint": null,
+            "weight": 10,
+            "earned": 10
+        },
+        {
+            "id": "app_key",
+            "name": "APP_KEY is set and valid",
+            "status": "pass",
+            "message": "APP_KEY is set and matches the cipher.",
+            "hint": null,
+            "weight": 10,
+            "earned": 10
+        },
+        {
+            "id": "app_env",
+            "name": "APP_ENV is not local",
+            "status": "pass",
+            "message": "APP_ENV is \"production\".",
+            "hint": null,
+            "weight": 6,
+            "earned": 6
+        },
+        {
+            "id": "https",
+            "name": "HTTPS is forced",
+            "status": "pass",
+            "message": "APP_URL is https and generated URLs use https.",
+            "hint": null,
+            "weight": 8,
+            "earned": 8
+        },
+        {
+            "id": "session_cookie",
+            "name": "Session cookies are secure and http_only",
+            "status": "pass",
+            "message": "Cookie is secure, http_only and SameSite=lax.",
+            "hint": null,
+            "weight": 6,
+            "earned": 6
+        },
+        {
+            "id": "database",
+            "name": "Database is reachable",
+            "status": "pass",
+            "message": "Connected to \"sqlite\".",
+            "hint": null,
+            "weight": 10,
+            "earned": 10
+        },
+        {
+            "id": "migrations",
+            "name": "No pending migrations",
+            "status": "pass",
+            "message": "All migrations have run.",
+            "hint": null,
+            "weight": 8,
+            "earned": 8
+        },
+        {
+            "id": "cache_driver",
+            "name": "Cache driver is persistent",
+            "status": "pass",
+            "message": "Cache store \"database\" uses the database driver.",
+            "hint": null,
+            "weight": 5,
+            "earned": 5
+        },
+        {
+            "id": "queue_driver",
+            "name": "Queue driver is asynchronous",
+            "status": "pass",
+            "message": "Queue connection \"database\" uses the database driver.",
+            "hint": null,
+            "weight": 5,
+            "earned": 5
+        },
+        {
+            "id": "queue_heartbeat",
+            "name": "Queue worker heartbeat",
+            "status": "pass",
+            "message": "A worker processed the heartbeat 0s ago.",
+            "hint": null,
+            "weight": 5,
+            "earned": 5
+        },
+        {
+            "id": "writable_paths",
+            "name": "Storage and cache directories are writable",
+            "status": "pass",
+            "message": "6 directories are writable.",
+            "hint": null,
+            "weight": 6,
+            "earned": 6
+        },
+        {
+            "id": "env_exposure",
+            "name": ".env is not web-accessible",
+            "status": "pass",
+            "message": "Document root is public/ and no .env file is inside it.",
+            "hint": null,
+            "weight": 6,
+            "earned": 6
+        },
+        {
+            "id": "mail_transport",
+            "name": "Mail transport is configured",
+            "status": "pass",
+            "message": "Mailer \"smtp\" uses the smtp transport.",
+            "hint": null,
+            "weight": 4,
+            "earned": 4
+        },
+        {
+            "id": "scheduler",
+            "name": "Scheduler is running",
+            "status": "pass",
+            "message": "Scheduler ran 0s ago.",
+            "hint": null,
+            "weight": 5,
+            "earned": 5
+        },
+        {
+            "id": "disk_space",
+            "name": "Enough free disk space",
+            "status": "pass",
+            "message": "98.3% free (495.6 GB).",
+            "hint": null,
+            "weight": 6,
+            "earned": 6
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+$ curl -i /health
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8765
+Connection: close
+X-Powered-By: PHP/8.3.14
+Cache-Control: no-store, private
+Date: Thu, 03 Dec 2026 09:18:40 GMT
+Content-Type: application/json
+
+{"status":"ok","timestamp":"2026-12-03T09:18:40+00:00"}
+$ curl -i /health?deep=1
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8765
+Connection: close
+X-Powered-By: PHP/8.3.14
+Cache-Control: no-store, private
+Date: Thu, 03 Dec 2026 09:18:40 GMT
+Content-Type: application/json
+
+{"status":"ok","timestamp":"2026-12-03T09:18:40+00:00","checks":{"database":{"ok":true,"latency_ms":0.47},"cache":{"ok":true,"latency_ms":5.96}}}

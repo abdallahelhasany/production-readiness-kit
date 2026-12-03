@@ -1,0 +1,26 @@
+
+   INFO  Production readiness for Production Readiness Kit (local).  
+
++--------+--------------------------------------------+-----+---------------------------------------------------------+---------------------------------------------------------------------------------+
+| Status | Check                                      | Pts | Result                                                  | Fix                                                                             |
++--------+--------------------------------------------+-----+---------------------------------------------------------+---------------------------------------------------------------------------------+
+| FAIL   | APP_DEBUG is off                           | 10  | Debug mode is on and error pages can leak secrets.      | Set APP_DEBUG=false in .env.                                                    |
+| PASS   | APP_KEY is set and valid                   | 10  | APP_KEY is set and matches the cipher.                  |                                                                                 |
+| FAIL   | APP_ENV is not local                       | 6   | APP_ENV is "local".                                     | Set APP_ENV=production in .env.                                                 |
+| FAIL   | HTTPS is forced                            | 8   | APP_URL is "http://localhost:8000", not https.          | Set APP_URL to your https:// address.                                           |
+| FAIL   | Session cookies are secure and http_only   | 6   | The session cookie can travel over plain http.          | Set SESSION_SECURE_COOKIE=true in .env.                                         |
+| PASS   | Database is reachable                      | 10  | Connected to "sqlite".                                  |                                                                                 |
+| PASS   | No pending migrations                      | 8   | All migrations have run.                                |                                                                                 |
+| PASS   | Cache driver is persistent                 | 5   | Cache store "database" uses the database driver.        |                                                                                 |
+| PASS   | Queue driver is asynchronous               | 5   | Queue connection "database" uses the database driver.   |                                                                                 |
+| WARN   | Queue worker heartbeat                     | 5   | No queue worker has processed a heartbeat job yet.      | Start php artisan queue:work under a supervisor and keep the scheduler running. |
+| PASS   | Storage and cache directories are writable | 6   | 6 directories are writable.                             |                                                                                 |
+| PASS   | .env is not web-accessible                 | 6   | Document root is public/ and no .env file is inside it. |                                                                                 |
+| WARN   | Mail transport is configured               | 4   | Mailer "log" only writes mail to the log.               | Set MAIL_MAILER to smtp, ses, postmark or resend.                               |
+| WARN   | Scheduler is running                       | 5   | The scheduler has not run yet.                          | Add a cron entry: * * * * * php artisan schedule:run                            |
+| PASS   | Enough free disk space                     | 6   | 98.3% free (495.6 GB).                                  |                                                                                 |
++--------+--------------------------------------------+-----+---------------------------------------------------------+---------------------------------------------------------------------------------+
+ Score 63/100 (grade D)   8 passed, 3 warnings, 4 failed
+
+   ERROR  Not ready for production.  
+
